@@ -10,7 +10,7 @@ const stats = [
   { value: 99, prefix: '', suffix: '%', key: 'accuracy' as const, accent: true },
   { value: 75, prefix: '−', suffix: '%', key: 'keys' as const },
   { value: 10, prefix: '', suffix: 'h+', key: 'hours' as const },
-  { value: 2025, prefix: '', suffix: '', key: 'experience' as const, noCount: true },
+  { value: 2, prefix: '', suffix: '', key: 'experience' as const },
 ]
 
 function Stat({
@@ -19,7 +19,6 @@ function Stat({
   suffix,
   label,
   accent,
-  noCount,
   start,
 }: {
   value: number
@@ -27,11 +26,9 @@ function Stat({
   suffix: string
   label: string
   accent?: boolean
-  noCount?: boolean
   start: boolean
 }) {
-  const counted = useCountUp(value, 1600, start && !noCount)
-  const count = noCount ? value : counted
+  const count = useCountUp(value, 1600, start)
   return (
     <SpotlightCard className="flex h-full flex-col justify-between p-6">
       <div className="text-5xl font-semibold tabular-nums tracking-[-0.04em] md:text-6xl">
@@ -81,7 +78,6 @@ export function About() {
                 prefix={s.prefix}
                 suffix={s.suffix}
                 accent={s.accent}
-                noCount={'noCount' in s && s.noCount}
                 label={t.about.stats[s.key]}
                 start={inView}
               />

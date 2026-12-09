@@ -41,7 +41,7 @@ export const messages = {
       text: 'Full stack and AI developer shipping production systems since 2025, from design to deploy. As an AI Engineer at WSB Advisors, I put into production an assistant with text-to-SQL that went from 35% to 99% accuracy, measured by automated evaluation. I built a financial system for a retail chain on my own and created Seedash, a multi-agent platform that generates KPI dashboards through conversation. Main stack: Python (Django, FastAPI), Java (Spring Boot), React/TypeScript, PostgreSQL and Docker. Looking for a remote junior position in AI, backend or full stack.',
       highlights: ['WSB Advisors', 'text-to-SQL', '35% to 99%', 'Seedash', 'Python', 'Java', 'React/TypeScript', 'PostgreSQL', 'Docker'],
       stats: {
-        experience: 'shipping systems to production since',
+        experience: 'years shipping systems to production',
         accuracy: 'text-to-SQL accuracy (from 35%)',
         keys: 'fewer key losses at the hospital',
         hours: 'saved/month with automation',
@@ -214,7 +214,7 @@ export const messages = {
       text: 'Desenvolvedor full stack e de IA que entrega sistemas em produção desde 2025, do design ao deploy. Como Engenheiro de IA na WSB Advisors, coloquei em produção um assistente com text-to-SQL que saiu de 35% para 99% de acurácia, medida por avaliação automatizada. Já desenvolvi sozinho um sistema financeiro para rede de lojas e criei o Seedash, plataforma multiagente que gera painéis de indicadores por conversa. Stack principal: Python (Django, FastAPI), Java (Spring Boot), React/TypeScript, PostgreSQL e Docker. Busco posição júnior remota em IA, backend ou full stack.',
       highlights: ['WSB Advisors', 'text-to-SQL', '35% para 99%', 'Seedash', 'Python', 'Java', 'React/TypeScript', 'PostgreSQL', 'Docker'],
       stats: {
-        experience: 'entregando sistemas em produção desde',
+        experience: 'anos entregando sistemas em produção',
         accuracy: 'de acurácia no text-to-SQL (era 35%)',
         keys: 'menos perdas de chaves no hospital',
         hours: 'economizadas/mês com automação',
