@@ -115,7 +115,6 @@ export const messages = {
       title: 'Selected work.',
       subtitle: 'Projects',
       view_github: 'Code',
-      view_demo: 'Visit live site',
       in_production: 'In production',
       stack: 'Stack',
       items: {
@@ -288,7 +287,6 @@ export const messages = {
       title: 'Trabalhos selecionados.',
       subtitle: 'Projetos',
       view_github: 'Código',
-      view_demo: 'Ver site no ar',
       in_production: 'Em produção',
       stack: 'Stack',
       items: {

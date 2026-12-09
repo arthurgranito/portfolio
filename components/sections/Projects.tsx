@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Github } from 'lucide-react'
+import { Github } from 'lucide-react'
 import { Chip, Reveal, Section, SectionHeader } from '@/components/shared/primitives'
 import { useLanguage } from '@/context/LanguageContext'
 import { projects, type Project } from '@/lib/projects'
@@ -128,11 +128,8 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
   return (
     <Reveal>
       <article className="group grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-        <a
-          href={project.homepage}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${project.name} — ${t.projects.view_demo}`}
+        <div
+          aria-hidden
           className={cn(
             'relative block aspect-[16/11] overflow-hidden rounded-2xl border border-line transition-all duration-500 group-hover:border-line-strong',
             flip && 'lg:order-2',
@@ -143,10 +140,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
           <div className="relative h-full transition-transform duration-700 ease-out group-hover:scale-[1.03]">
             <Visual />
           </div>
-          <span className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-foreground text-background opacity-0 transition-all duration-300 group-hover:opacity-100">
-            <ArrowUpRight size={18} />
-          </span>
-        </a>
+        </div>
 
         <div>
           <div className="flex items-center gap-3">
@@ -176,15 +170,6 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-2">
-            <a
-              href={project.homepage}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group/btn inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-transform hover:scale-[1.03]"
-            >
-              {t.projects.view_demo}
-              <ArrowUpRight size={15} className="transition-transform group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
-            </a>
             {project.repos.map((r) => (
               <a
                 key={r.url}
