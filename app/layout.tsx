@@ -1,50 +1,100 @@
-import type { Metadata } from 'next'
-import { Cormorant_Garamond, DM_Sans, JetBrains_Mono } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Geist, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
-import { ThemeProvider } from 'next-themes'
 import { LanguageProvider } from '@/context/LanguageContext'
+import { SITE_URL, EMAIL, GITHUB_URL, LINKEDIN_URL } from '@/lib/site'
 
-const cormorant = Cormorant_Garamond({
-  variable: '--font-cormorant',
+const geist = Geist({
+  variable: '--font-geist',
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
   display: 'swap',
 })
 
-const dmSans = DM_Sans({
-  variable: '--font-dm-sans',
+const instrument = Instrument_Serif({
+  variable: '--font-instrument',
   subsets: ['latin'],
-  weight: ['300', '400', '500'],
+  weight: '400',
+  style: ['normal', 'italic'],
   display: 'swap',
 })
 
-const jetbrainsMono = JetBrains_Mono({
+const jetbrains = JetBrains_Mono({
   variable: '--font-jetbrains',
   subsets: ['latin'],
-  weight: ['300', '400', '500'],
+  weight: ['400', '500'],
   display: 'swap',
 })
 
+const title = 'Arthur Granito — AI Engineer & Full Stack Developer'
+const description =
+  'AI Engineer & Full Stack Developer shipping production systems with Python, LangGraph, RAG, Java/Spring Boot and React. Took a text-to-SQL assistant from 35% to 99% accuracy. Open to remote roles.'
+
 export const metadata: Metadata = {
-  title: 'Arthur Granito — Full Stack Developer & AI Engineer',
-  description:
-    'Full Stack Developer & AI Engineer working with Python, LLMs / RAG, Java (Spring Boot) and React. Shipping production systems from design to deploy.',
-  keywords: ['Arthur Granito', 'Full Stack Developer', 'AI Engineer', 'LLM', 'RAG', 'LangGraph', 'Python', 'Java', 'Spring Boot', 'React', 'Portfolio'],
-  authors: [{ name: 'Arthur Granito' }],
+  metadataBase: new URL(SITE_URL),
+  title: { default: title, template: '%s — Arthur Granito' },
+  description,
+  keywords: [
+    'Arthur Granito',
+    'AI Engineer',
+    'Full Stack Developer',
+    'Desenvolvedor Full Stack',
+    'Engenheiro de IA',
+    'LLM',
+    'RAG',
+    'LangGraph',
+    'Text-to-SQL',
+    'Python',
+    'Django',
+    'FastAPI',
+    'Java',
+    'Spring Boot',
+    'React',
+    'TypeScript',
+  ],
+  authors: [{ name: 'Arthur Granito', url: SITE_URL }],
+  creator: 'Arthur Granito',
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'Arthur Granito — Full Stack Developer & AI Engineer',
-    description: 'Full Stack Developer based in Rio de Janeiro, Brazil',
-    type: 'website',
+    type: 'profile',
+    url: SITE_URL,
+    siteName: 'Arthur Granito',
+    title,
+    description,
+    locale: 'en_US',
+    alternateLocale: ['pt_BR'],
   },
+  twitter: { card: 'summary_large_image', title, description },
+  robots: { index: true, follow: true },
+}
+
+export const viewport: Viewport = {
+  themeColor: '#07070a',
+  colorScheme: 'dark',
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Arthur Granito',
+  url: SITE_URL,
+  email: `mailto:${EMAIL}`,
+  jobTitle: 'AI Engineer & Full Stack Developer',
+  worksFor: { '@type': 'Organization', name: 'WSB Advisors' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Rio de Janeiro', addressCountry: 'BR' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'UNIFESO' },
+  knowsAbout: ['Artificial Intelligence', 'LLM', 'RAG', 'LangGraph', 'Python', 'Java', 'Spring Boot', 'React', 'PostgreSQL'],
+  sameAs: [GITHUB_URL, LINKEDIN_URL],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${cormorant.variable} ${dmSans.variable} ${jetbrainsMono.variable} antialiased`}>
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-          <LanguageProvider>{children}</LanguageProvider>
-        </ThemeProvider>
+    <html lang="en" className={`${geist.variable} ${instrument.variable} ${jetbrains.variable}`}>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   )

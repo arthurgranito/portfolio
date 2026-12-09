@@ -1,16 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <!-- Background -->
-  <rect width="32" height="32" rx="6" fill="#0A0A0A"/>
-  <!-- Blue accent dot -->
-  <circle cx="26" cy="24" r="2.5" fill="#3B82F6"/>
-  <!-- AG text -->
-  <text
-    x="4"
-    y="24"
-    font-family="Georgia, 'Times New Roman', serif"
-    font-size="18"
-    font-weight="400"
-    fill="#FAFAFA"
-    letter-spacing="-1"
-  >AG</text>
+  <rect width="32" height="32" rx="8" fill="#07070a"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="none" stroke="#ffffff" stroke-opacity="0.15"/>
+  <text x="5" y="22" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#ededf0" letter-spacing="-0.5">AG</text>
+  <circle cx="26" cy="21" r="2.2" fill="#c6ff3d"/>
 </svg>

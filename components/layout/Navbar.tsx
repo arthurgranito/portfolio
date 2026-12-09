@@ -1,22 +1,51 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
-import { ThemeToggle } from '@/components/shared/ThemeToggle'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
+import { cn } from '@/lib/utils'
 import type { Locale } from '@/lib/translations'
 
-const navItems = ['about', 'experience', 'skills', 'projects', 'education', 'contact'] as const
+const sections = ['about', 'experience', 'projects', 'skills', 'contact'] as const
+
+function LangToggle({
+  locale,
+  setLocale,
+  className,
+}: {
+  locale: Locale
+  setLocale: (l: Locale) => void
+  className?: string
+}) {
+  return (
+    <div className={cn('flex items-center rounded-full border border-line p-0.5 font-mono text-[11px]', className)}>
+      {(['en', 'pt'] as const).map((l) => (
+        <button
+          key={l}
+          onClick={() => setLocale(l)}
+          aria-pressed={locale === l}
+          className={cn(
+            'rounded-full px-2.5 py-1 uppercase transition-colors',
+            locale === l ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground',
+          )}
+        >
+          {l}
+        </button>
+      ))}
+    </div>
+  )
+}
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen] = useState(false)
-  const [active, setActive] = useState('')
   const { t, locale, setLocale } = useLanguage()
+  const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState<string>('')
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -24,113 +53,137 @@ export function Navbar() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id) })
+        entries.forEach((e) => e.isIntersecting && setActive(e.target.id))
       },
-      { rootMargin: '-40% 0px -55% 0px' }
+      { rootMargin: '-45% 0px -50% 0px' },
     )
-    navItems.forEach((id) => {
+    sections.forEach((id) => {
       const el = document.getElementById(id)
       if (el) observer.observe(el)
     })
     return () => observer.disconnect()
   }, [])
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-    setOpen(false)
-  }
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+  }, [open])
 
   return (
     <>
       <motion.header
-        initial={{ y: -80, opacity: 0 }}
+        initial={{ y: -40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? 'bg-background/80 backdrop-blur-md border-b border-border' : 'bg-transparent'
-        }`}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4"
       >
-        <div className="max-w-[1200px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
-          {/* Logo */}
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="font-light text-xl tracking-tight hover:opacity-70 transition-opacity"
-            style={{ fontFamily: 'var(--font-cormorant)' }}
-          >
-            AG
-          </button>
+        <nav
+          className={cn(
+            'flex w-full max-w-[1200px] items-center justify-between rounded-full border px-3 py-2 transition-all duration-500 md:px-4',
+            scrolled
+              ? 'border-line bg-background/70 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl'
+              : 'border-transparent bg-transparent',
+          )}
+        >
+          <a href="#top" className="group flex items-center gap-2.5 pl-1" aria-label="Arthur Granito">
+            <span className="grid h-8 w-8 place-items-center rounded-lg border border-line-strong bg-surface text-[13px] font-bold tracking-tight">
+              AG
+            </span>
+            <span className="hidden text-sm font-medium tracking-tight sm:block">
+              Arthur Granito
+              <span className="text-accent">.</span>
+            </span>
+          </a>
 
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navItems.map((item) => (
-              <button
-                key={item}
-                onClick={() => scrollTo(item)}
-                className={`relative text-sm transition-colors group ${
-                  active === item ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                {t.nav[item as keyof typeof t.nav]}
-                <span
-                  className={`absolute -bottom-0.5 left-0 h-px bg-foreground transition-all duration-300 ${
-                    active === item ? 'w-full' : 'w-0 group-hover:w-full'
-                  }`}
-                />
-              </button>
+          <ul className="hidden items-center gap-1 md:flex">
+            {sections.slice(0, 4).map((id) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  className={cn(
+                    'relative rounded-full px-3.5 py-1.5 text-sm transition-colors',
+                    active === id ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  {active === id && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-0 -z-10 rounded-full bg-white/[0.06]"
+                      transition={{ type: 'spring', stiffness: 400, damping: 35 }}
+                    />
+                  )}
+                  {t.nav[id]}
+                </a>
+              </li>
             ))}
-          </nav>
+          </ul>
 
-          {/* Controls */}
-          <div className="flex items-center gap-3">
-            {/* Lang toggle */}
-            <button
-              onClick={() => setLocale(locale === 'en' ? 'pt' : 'en')}
-              className="text-xs font-mono text-muted-foreground hover:text-foreground transition-colors tracking-wider"
-              style={{ fontFamily: 'var(--font-jetbrains)' }}
+          <div className="flex items-center gap-2">
+            <LangToggle locale={locale} setLocale={setLocale} className="hidden sm:flex" />
+            <a
+              href="#contact"
+              className="group hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-transform hover:scale-[1.03] sm:inline-flex"
             >
-              {locale === 'en' ? 'PT' : 'EN'}
-            </button>
-            <ThemeToggle />
-            {/* Mobile menu */}
+              {t.nav.cta}
+              <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
             <button
-              className="md:hidden text-muted-foreground hover:text-foreground transition-colors"
-              onClick={() => setOpen(!open)}
-              aria-label="Toggle menu"
+              onClick={() => setOpen(true)}
+              className="grid h-9 w-9 place-items-center rounded-full border border-line md:hidden"
+              aria-label={t.nav.menu}
             >
-              {open ? <X size={18} /> : <Menu size={18} />}
+              <Menu size={16} />
             </button>
           </div>
-        </div>
+        </nav>
       </motion.header>
 
-      {/* Mobile drawer */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, x: '100%' }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: '100%' }}
-            transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-            className="fixed inset-y-0 right-0 w-64 bg-background border-l border-border z-40 flex flex-col pt-24 px-8 gap-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[60] flex flex-col bg-background/95 px-6 pb-10 pt-6 backdrop-blur-xl md:hidden"
           >
-            {navItems.map((item, i) => (
-              <motion.button
-                key={item}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.05 }}
-                onClick={() => scrollTo(item)}
-                className="text-left text-lg text-muted-foreground hover:text-foreground transition-colors"
+            <div className="flex items-center justify-between">
+              <LangToggle locale={locale} setLocale={setLocale} />
+              <button
+                onClick={() => setOpen(false)}
+                className="grid h-10 w-10 place-items-center rounded-full border border-line"
+                aria-label={t.nav.close}
               >
-                {t.nav[item as keyof typeof t.nav]}
-              </motion.button>
-            ))}
+                <X size={18} />
+              </button>
+            </div>
+            <ul className="mt-16 flex flex-col gap-2">
+              {sections.map((id, i) => (
+                <motion.li
+                  key={id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.05 * i + 0.1 }}
+                >
+                  <a
+                    href={`#${id}`}
+                    onClick={() => setOpen(false)}
+                    className="flex items-baseline gap-4 py-2 text-4xl font-semibold tracking-tight"
+                  >
+                    <span className="font-mono text-xs text-accent">0{i + 1}</span>
+                    {t.nav[id]}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+            <a
+              href="#contact"
+              onClick={() => setOpen(false)}
+              className="mt-auto flex items-center justify-center gap-2 rounded-full bg-accent py-4 font-medium text-accent-foreground"
+            >
+              {t.nav.cta} <ArrowUpRight size={16} />
+            </a>
           </motion.div>
         )}
       </AnimatePresence>
-      {open && (
-        <div className="fixed inset-0 z-30 bg-foreground/10 md:hidden" onClick={() => setOpen(false)} />
-      )}
     </>
   )
 }

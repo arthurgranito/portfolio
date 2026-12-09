@@ -1,72 +1,44 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { GraduationCap, MapPin } from 'lucide-react'
-import { SectionTitle } from '@/components/shared/SectionTitle'
+import { GraduationCap } from 'lucide-react'
+import { Reveal, Section, SectionHeader, SpotlightCard } from '@/components/shared/primitives'
 import { useLanguage } from '@/context/LanguageContext'
 
 export function Education() {
   const { t } = useLanguage()
 
   return (
-    <section id="education" className="py-[clamp(80px,12vw,160px)]">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-10">
-        <SectionTitle label={t.education.subtitle} title={t.education.title} />
+    <Section id="education">
+      <SectionHeader index="05" label={t.education.subtitle} title={t.education.title} />
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {t.education.schools.map((school, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.15, duration: 0.5 }}
-              whileHover={{ y: -2 }}
-              className="bg-card border border-border p-8 rounded-sm hover:border-foreground/30 transition-all duration-300"
-            >
-              <div className="flex items-start gap-4 mb-4">
-                <div className="flex-shrink-0 w-10 h-10 rounded-sm bg-muted flex items-center justify-center">
+      <div className="grid gap-3 md:grid-cols-2">
+        {t.education.schools.map((school, i) => (
+          <Reveal key={school.institution} delay={i * 0.08} className="h-full">
+            <SpotlightCard className="flex h-full flex-col p-6 md:p-8">
+              <div className="flex items-start justify-between gap-4">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-line bg-white/[0.03]">
                   <GraduationCap size={18} className="text-muted-foreground" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h3
-                    className="text-xl font-light leading-snug mb-1"
-                    style={{ fontFamily: 'var(--font-cormorant)' }}
-                  >
-                    {school.institution}
-                  </h3>
-                  <p className="text-sm text-muted-foreground">{school.degree}</p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-4 text-xs text-muted-foreground mb-5" style={{ fontFamily: 'var(--font-jetbrains)' }}>
-                <span>{school.period}</span>
-                <span className="flex items-center gap-1">
-                  <MapPin size={10} />
-                  {school.location}
                 </span>
+                <span className="text-right font-mono text-[11px] leading-relaxed text-subtle">{school.period}</span>
               </div>
-
-              <div>
-                <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground mb-3" style={{ fontFamily: 'var(--font-jetbrains)' }}>
-                  {t.education.subjects}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {school.subjects.map((subj) => (
-                    <span
-                      key={subj}
-                      className="text-xs px-2 py-1 bg-muted text-muted-foreground rounded-sm"
-                      style={{ fontFamily: 'var(--font-jetbrains)' }}
-                    >
-                      {subj}
+              <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">{school.degree}</h3>
+              <p className="mt-1.5 text-sm text-muted-foreground">
+                {school.institution} · {school.location}
+              </p>
+              <div className="mt-auto pt-6">
+                <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-subtle">{t.education.subjects}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {school.subjects.map((s) => (
+                    <span key={s} className="rounded-md border border-line px-2 py-1 text-xs text-muted-foreground">
+                      {s}
                     </span>
                   ))}
                 </div>
               </div>
-            </motion.div>
-          ))}
-        </div>
+            </SpotlightCard>
+          </Reveal>
+        ))}
       </div>
-    </section>
+    </Section>
   )
 }
