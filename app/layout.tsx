@@ -27,7 +27,7 @@ const jetbrains = JetBrains_Mono({
 
 const title = 'Arthur Granito — AI Engineer & Full Stack Developer'
 const description =
-  'AI Engineer & Full Stack Developer shipping production systems with Python, LangGraph, RAG, Java/Spring Boot and React. Took a text-to-SQL assistant from 35% to 99% accuracy. Open to remote roles.'
+  'AI Engineer & Full Stack Developer shipping production systems with Python, LangGraph, RAG, Java/Spring Boot and React. Took a text-to-SQL assistant from 35% to 99% accuracy. Open to hybrid and remote roles.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

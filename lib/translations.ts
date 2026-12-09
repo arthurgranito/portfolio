@@ -14,7 +14,7 @@ export const messages = {
       close: 'Close',
     },
     hero: {
-      status: 'Open to remote roles · AI, backend & full stack',
+      status: 'Open to hybrid & remote roles · AI, backend & full stack',
       role: 'AI Engineer & Full Stack Developer',
       headline_a: 'I build AI systems',
       headline_b: 'that ship to production.',
@@ -38,7 +38,7 @@ export const messages = {
     about: {
       title: 'Engineer first. Ships fast.',
       subtitle: 'About',
-      text: 'Full stack and AI developer shipping production systems since 2025, from design to deploy. As an AI Engineer at WSB Advisors, I put into production an assistant with text-to-SQL that went from 35% to 99% accuracy, measured by automated evaluation. I built a financial system for a retail chain on my own and created Seedash, a multi-agent platform that generates KPI dashboards through conversation. Main stack: Python (Django, FastAPI), Java (Spring Boot), React/TypeScript, PostgreSQL and Docker. Looking for a remote junior position in AI, backend or full stack.',
+      text: 'AI Engineer and full stack developer shipping production systems since 2025, from design to deploy. As an AI Engineer at WSB Advisors, I put into production an assistant with text-to-SQL that went from 35% to 99% accuracy, measured by automated evaluation. I built a financial system for a retail chain on my own and created Seedash, a multi-agent platform that generates KPI dashboards through conversation. Main stack: Python (Django, FastAPI), Java (Spring Boot), React/TypeScript, PostgreSQL and Docker. Looking to work on AI, backend and full stack in growing products.',
       highlights: ['WSB Advisors', 'text-to-SQL', '35% to 99%', 'Seedash', 'Python', 'Java', 'React/TypeScript', 'PostgreSQL', 'Docker'],
       stats: {
         experience: 'years shipping systems to production',
@@ -100,7 +100,7 @@ export const messages = {
           company: 'Tech4me',
           role: 'Programming Instructor (part-time)',
           period: 'Aug 2025 – Present',
-          location: 'Teresópolis, RJ · weekly classes',
+          location: 'Weekly classes',
           bullets: [
             'Teach Java, JavaScript and React courses and organize an annual hackathon with 15+ participants, including international ones',
           ],
@@ -162,7 +162,7 @@ export const messages = {
       title: "Let's build something",
       title_accent: 'that works.',
       subtitle: 'Contact',
-      text: "I'm looking for a remote junior role in AI, backend or full stack. If your team ships real products, I'd love to talk.",
+      text: "I'm looking to work on AI, backend and full stack in growing products, hybrid or remote. If your team ships real products, I'd love to talk.",
       response: 'I usually reply within 24 hours.',
       email_label: 'Send me an email',
       github_label: 'Check my GitHub',
@@ -186,7 +186,7 @@ export const messages = {
       close: 'Fechar',
     },
     hero: {
-      status: 'Aberto a vagas remotas · IA, backend e full stack',
+      status: 'Disponível para híbrido e remoto · IA, backend e full stack',
       role: 'Engenheiro de IA & Desenvolvedor Full Stack',
       headline_a: 'Construo sistemas de IA',
       headline_b: 'que chegam à produção.',
@@ -210,7 +210,7 @@ export const messages = {
     about: {
       title: 'Engenharia primeiro. Entrega rápida.',
       subtitle: 'Sobre',
-      text: 'Desenvolvedor full stack e de IA que entrega sistemas em produção desde 2025, do design ao deploy. Como Engenheiro de IA na WSB Advisors, coloquei em produção um assistente com text-to-SQL que saiu de 35% para 99% de acurácia, medida por avaliação automatizada. Já desenvolvi sozinho um sistema financeiro para rede de lojas e criei o Seedash, plataforma multiagente que gera painéis de indicadores por conversa. Stack principal: Python (Django, FastAPI), Java (Spring Boot), React/TypeScript, PostgreSQL e Docker. Busco posição júnior remota em IA, backend ou full stack.',
+      text: 'Engenheiro de IA e desenvolvedor full stack que entrega sistemas em produção desde 2025, do design ao deploy. Como Engenheiro de IA na WSB Advisors, coloquei em produção um assistente com text-to-SQL que saiu de 35% para 99% de acurácia, medida por avaliação automatizada. Já desenvolvi sozinho um sistema financeiro para rede de lojas e criei o Seedash, plataforma multiagente que gera painéis de indicadores por conversa. Stack principal: Python (Django, FastAPI), Java (Spring Boot), React/TypeScript, PostgreSQL e Docker. Busco atuar com IA, backend e full stack em produtos em crescimento.',
       highlights: ['WSB Advisors', 'text-to-SQL', '35% para 99%', 'Seedash', 'Python', 'Java', 'React/TypeScript', 'PostgreSQL', 'Docker'],
       stats: {
         experience: 'anos entregando sistemas em produção',
@@ -272,7 +272,7 @@ export const messages = {
           company: 'Tech4me',
           role: 'Instrutor de Programação (PJ, meio período)',
           period: 'Ago 2025 – Presente',
-          location: 'Teresópolis, RJ · aulas semanais',
+          location: 'Aulas semanais',
           bullets: [
             'Ministro cursos de Java, JavaScript e React e organizo um hackathon anual com 15+ participantes, incluindo internacionais',
           ],
@@ -334,7 +334,7 @@ export const messages = {
       title: 'Vamos construir algo',
       title_accent: 'que funcione.',
       subtitle: 'Contato',
-      text: 'Busco uma vaga júnior remota em IA, backend ou full stack. Se o seu time entrega produto de verdade, quero conversar.',
+      text: 'Busco atuar com IA, backend e full stack em produtos em crescimento, no híbrido ou remoto. Se o seu time entrega produto de verdade, quero conversar.',
       response: 'Costumo responder em até 24 horas.',
       email_label: 'Me envie um email',
       github_label: 'Veja meu GitHub',
