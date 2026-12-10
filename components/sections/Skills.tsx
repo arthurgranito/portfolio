@@ -10,13 +10,13 @@ const skillCategories = [
     title: 'AI & LLMs',
     icon: Brain,
     span: 'md:col-span-2',
-    skills: ['LangGraph', 'LangChain', 'RAG', 'Text-to-SQL', 'Multi-agent systems', 'LLM evals', 'pgvector', 'Embeddings', 'Ollama', 'OpenAI API', 'Claude API', 'Gemini API'],
+    skills: ['LangGraph', 'LangChain', 'RAG', 'Text-to-SQL', 'Multi-agent systems', 'Structured output', 'Human-in-the-loop', 'LLM evals', 'pgvector', 'Embeddings', 'Ollama', 'OpenAI API', 'Claude API', 'Gemini API'],
   },
   {
     title: 'Backend',
     icon: Server,
     span: '',
-    skills: ['Python', 'Django', 'DRF', 'FastAPI', 'SQLAlchemy', 'Pytest', 'Java', 'Spring Boot', 'Spring Security'],
+    skills: ['Python', 'Django', 'Django REST Framework', 'FastAPI', 'Celery', 'SQLAlchemy', 'Pydantic', 'Pytest'],
   },
   {
     title: 'Frontend & Mobile',
@@ -28,13 +28,13 @@ const skillCategories = [
     title: 'Data & Infra',
     icon: Database,
     span: 'md:col-span-2',
-    skills: ['PostgreSQL', 'Supabase', 'MongoDB', 'Oracle', 'Docker', 'Git', 'GitHub Actions', 'AWS', 'Vercel', 'nginx'],
+    skills: ['PostgreSQL', 'Supabase', 'MongoDB', 'Oracle', 'Google Sheets/Drive API', 'Docker', 'Git', 'GitHub Actions', 'AWS', 'Vercel', 'nginx'],
   },
   {
     title: 'Languages',
     icon: Languages,
     span: 'md:col-span-3',
-    skills: ['Portuguese · Native', 'English · Professional'],
+    skills: ['Portuguese · Native', 'English · Advanced'],
   },
 ]
 

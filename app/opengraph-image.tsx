@@ -37,7 +37,7 @@ export default async function OpengraphImage() {
             <div style={{ fontSize: 38, marginTop: 22, color: '#c6ff3d' }}>AI Engineer & Full Stack Developer</div>
           </div>
           <div style={{ display: 'flex', gap: 12, fontSize: 22, color: '#9a9aa6' }}>
-            {['LangGraph', 'RAG', 'Python', 'Spring Boot'].map((s) => (
+            {['LangGraph', 'RAG', 'Python', 'FastAPI'].map((s) => (
               <div
                 key={s}
                 style={{ padding: '8px 18px', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 999 }}
